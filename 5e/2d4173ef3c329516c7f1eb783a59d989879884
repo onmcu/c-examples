@@ -1,0 +1,23 @@
+LICENSE
+  s_fca0aa628d4876::t_09425c38de0ec0 1-21
+justfile
+  s_fca0aa628d4876::t_36a881d4e4b36d 1-15
+.gitignore
+  s_fca0aa628d4876::t_a2e65c6f72ece2 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "5e2d4173ef3c329516c7f1eb783a59d989879884",
+  "prompts": {},
+  "sessions": {
+    "s_fca0aa628d4876": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dd5e5aad-24cd-4e8a-bf64-fbdde05b8429",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Joël Schulz-Andres <joel@systemscape.de>"
+    }
+  }
+}
