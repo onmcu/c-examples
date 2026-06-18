@@ -1,0 +1,63 @@
+# c-examples
+
+Minimal bare-metal **C** examples for [OnMCU](https://onmcu.com). Each one counts
+upwards, streams the count over **RTT** on real hardware in the cloud, then
+signals success to the host via ARM **semihosting** so the run exits `0`. This
+mirrors the [`rust-examples`](../rust-examples) repository, in C.
+
+```sh
+cd nucleo-h743zi
+make run        # build + flash + run on a real NUCLEO-H743ZI, returns 0 on success
+```
+
+`make run` builds the ELF and invokes `onmcu run --board <BOARD> --file <elf>`,
+which uploads the firmware, runs it on real hardware, streams the RTT log back to
+your terminal, and exits `0` on success.
+
+## Prerequisites
+
+1. **Arm GNU toolchain**: `arm-none-eabi-gcc` (and `objcopy`, `size`) on `PATH`.
+2. **GNU make**.
+3. **OnMCU CLI**: install the `onmcu` binary, then authenticate once:
+
+   ```sh
+   onmcu login            # stores your API key in the OS keyring
+   onmcu list-boards      # confirm which boards are available
+   ```
+
+   Create your API key under [app.onmcu.com/settings](https://app.onmcu.com/settings).
+   See [github.com/onmcu/onmcu-rs](https://github.com/onmcu/onmcu-rs) for details.
+
+## Layout
+
+```
+lib/                     reusable, board-independent libraries
+  rtt/                   minimal SEGGER-RTT compatible up channel (target -> host)
+  semihosting/           ARM semihosting exit, for the run's return code
+common.mk                shared build rules (toolchain, lib build, run target)
+nucleo-h743zi/           one example crate per board
+  Makefile               sets NAME, BOARD, linker script, MCU flags, sources
+  stm32h743.ld           memory map + sections
+  startup_stm32h743.c    vector table + reset handler
+  main.c                 the counter
+```
+
+The two libraries under `lib/` are compiled into every example, so adding a new
+board only means adding a board directory with its `Makefile`, linker script,
+startup and `main.c`.
+
+## How it works
+
+- **RTT** (`lib/rtt`): a statically initialised SEGGER-RTT control block placed at
+  the start of RAM. The debugger OnMCU attaches scans RAM for the `SEGGER RTT`
+  signature, then drains channel 0 and prints it as plain text. Only a single
+  blocking up channel is implemented, which is all the examples need.
+- **Semihosting** (`lib/semihosting`): `sys_exit(code)` issues `SYS_EXIT_EXTENDED`
+  via `bkpt 0xAB`. The debugger services the trap and ends the session with that
+  code (`0` = success, non-zero = failure).
+
+## Boards
+
+| Directory | Board | MCU | Core | Approach |
+|-----------|-------|-----|------|----------|
+| `nucleo-h743zi` | NUCLEO-H743ZI | STM32H743ZIT6 | Cortex-M7 | bare-metal |
