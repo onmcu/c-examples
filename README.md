@@ -48,8 +48,8 @@ startup and `main.c`.
 
 ## How it works
 
-- **RTT** (`lib/rtt`): a statically initialised SEGGER-RTT control block placed at
-  the start of RAM. The debugger OnMCU attaches scans RAM for the `SEGGER RTT`
+- **RTT** (`lib/rtt`): a statically initialised control block placed at
+  the start of RAM. The debugger OnMCU attaches scans RAM for the
   signature, then drains channel 0 and prints it as plain text. Only a single
   blocking up channel is implemented, which is all the examples need.
 - **Semihosting** (`lib/semihosting`): `sys_exit(code)` issues `SYS_EXIT_EXTENDED`
