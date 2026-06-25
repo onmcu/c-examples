@@ -1,0 +1,88 @@
+name: OnMCU
+
+# Build each example and run it on real hardware via OnMCU. On pull requests
+# only the boards whose folder changed are run, so a PR touching one board does
+# not spend a job (or an OnMCU run) on the others. A change to the shared
+# libraries or build rules (`lib/`, `common.mk`) is compiled into every board,
+# so it runs them all. Pushes to `main` and manual `workflow_dispatch` runs
+# always exercise every board.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "nucleo-*/**"
+      - "lib/**"
+      - "common.mk"
+      - ".github/workflows/onmcu.yml"
+  workflow_dispatch: # manual trigger runs every board
+
+permissions:
+  contents: read
+
+jobs:
+  # Detect which example folders changed and emit the list as a JSON array.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      crates: ${{ steps.decide.outputs.crates }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            nucleo-h743zi: ['nucleo-h743zi/**']
+            nucleo-f401re: ['nucleo-f401re/**']
+            nucleo-f439zi: ['nucleo-f439zi/**']
+            nucleo-wb55rg: ['nucleo-wb55rg/**']
+            nucleo-wl55jc: ['nucleo-wl55jc/**']
+            shared: ['lib/**', 'common.mk']
+      - id: decide
+        run: |
+          # The shared libraries and build rules are compiled into every board,
+          # so a change there runs them all -- as do pushes to main and manual
+          # runs. Otherwise a PR runs only the boards whose folder changed.
+          all='["nucleo-h743zi","nucleo-f401re","nucleo-f439zi","nucleo-wb55rg","nucleo-wl55jc"]'
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "crates=$all" >> "$GITHUB_OUTPUT"
+          elif [ "${{ steps.filter.outputs.shared }}" = "true" ]; then
+            echo "crates=$all" >> "$GITHUB_OUTPUT"
+          else
+            echo 'crates=${{ steps.filter.outputs.changes }}' >> "$GITHUB_OUTPUT"
+          fi
+
+  # One job per changed board: build it, then flash + run it on OnMCU.
+  run:
+    needs: changes
+    if: ${{ needs.changes.outputs.crates != '[]' && needs.changes.outputs.crates != '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        crate: ${{ fromJSON(needs.changes.outputs.crates) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Arm GNU toolchain
+        uses: carlosperate/arm-none-eabi-gcc-action@v1
+
+      # Build the firmware and surface the board name and linked ELF so the
+      # OnMCU action can flash + run it.
+      - name: Build ${{ matrix.crate }}
+        id: build
+        working-directory: ${{ matrix.crate }}
+        run: |
+          board=$(sed -n 's/^BOARD *:= *//p' Makefile)
+          name=$(sed -n 's/^NAME *:= *//p' Makefile)
+          make
+          echo "board=$board" >> "$GITHUB_OUTPUT"
+          echo "elf=$PWD/build/$name.elf" >> "$GITHUB_OUTPUT"
+
+      - name: Run ${{ matrix.crate }} on OnMCU
+        uses: onmcu/onmcu-action@v1
+        with:
+          board: ${{ steps.build.outputs.board }}
+          file: ${{ steps.build.outputs.elf }}
+          api-key: ${{ secrets.ONMCU_API_KEY }}

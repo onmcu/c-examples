@@ -1,5 +1,7 @@
 # c-examples
 
+[![OnMCU](https://github.com/onmcu/c-examples/actions/workflows/onmcu.yml/badge.svg)](https://github.com/onmcu/c-examples/actions/workflows/onmcu.yml)
+
 Minimal bare-metal **C** examples for [OnMCU](https://onmcu.com). Each one counts
 upwards, streams the count over **RTT** on real hardware in the cloud, then
 signals success to the host via ARM **semihosting** so the run exits `0`. This
@@ -61,3 +63,7 @@ startup and `main.c`.
 | Directory | Board | MCU | Core | Approach |
 |-----------|-------|-----|------|----------|
 | `nucleo-h743zi` | NUCLEO-H743ZI | STM32H743ZIT6 | Cortex-M7 | bare-metal |
+| `nucleo-f401re` | NUCLEO-F401RE | STM32F401RET6 | Cortex-M4F | bare-metal |
+| `nucleo-f439zi` | NUCLEO-F439ZI | STM32F439ZIT6 | Cortex-M4F | bare-metal |
+| `nucleo-wb55rg` | NUCLEO-WB55RG | STM32WB55RGV6 | Cortex-M4F | bare-metal |
+| `nucleo-wl55jc` | NUCLEO-WL55JC | STM32WL55JC | Cortex-M4 | bare-metal |
