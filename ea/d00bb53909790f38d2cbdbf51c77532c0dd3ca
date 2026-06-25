@@ -1,0 +1,30 @@
+brd2600a/efr32fg23.ld
+  s_30435cdf8cfc84::t_5412ca2ea5d914 1-67
+README.md
+  s_30435cdf8cfc84::t_fcb3fe2fbeb17c 70
+brd2600a/main.c
+  s_30435cdf8cfc84::t_cba6d16cad018c 1-56
+brd2600a/Makefile
+  s_30435cdf8cfc84::t_13b7e65e15caf0 1-10
+.github/workflows/onmcu.yml
+  s_30435cdf8cfc84::t_077300be21fdc4 41
+  s_30435cdf8cfc84::t_93f0e1dbbfc7da 48
+brd2600a/startup_efr32fg23.c
+  s_30435cdf8cfc84::t_eb30a41fa85be1 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.1",
+  "base_commit_sha": "ead00bb53909790f38d2cbdbf51c77532c0dd3ca",
+  "prompts": {},
+  "sessions": {
+    "s_30435cdf8cfc84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a0a519d-bb2c-46da-8e27-ae0c464f127e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Joël Schulz-Andres <joel@systemscape.de>"
+    }
+  }
+}
