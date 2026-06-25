@@ -67,3 +67,4 @@ startup and `main.c`.
 | `nucleo-f439zi` | NUCLEO-F439ZI | STM32F439ZIT6 | Cortex-M4F | bare-metal |
 | `nucleo-wb55rg` | NUCLEO-WB55RG | STM32WB55RGV6 | Cortex-M4F | bare-metal |
 | `nucleo-wl55jc` | NUCLEO-WL55JC | STM32WL55JC | Cortex-M4 | bare-metal |
+| `brd2600a` | BRD2600A | EFR32FG23B010F512IM48 | Cortex-M33 | bare-metal |

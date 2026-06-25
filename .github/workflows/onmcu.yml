@@ -38,13 +38,14 @@ jobs:
             nucleo-f439zi: ['nucleo-f439zi/**']
             nucleo-wb55rg: ['nucleo-wb55rg/**']
             nucleo-wl55jc: ['nucleo-wl55jc/**']
+            brd2600a: ['brd2600a/**']
             shared: ['lib/**', 'common.mk']
       - id: decide
         run: |
           # The shared libraries and build rules are compiled into every board,
           # so a change there runs them all -- as do pushes to main and manual
           # runs. Otherwise a PR runs only the boards whose folder changed.
-          all='["nucleo-h743zi","nucleo-f401re","nucleo-f439zi","nucleo-wb55rg","nucleo-wl55jc"]'
+          all='["nucleo-h743zi","nucleo-f401re","nucleo-f439zi","nucleo-wb55rg","nucleo-wl55jc","brd2600a"]'
           if [ "${{ github.event_name }}" != "pull_request" ]; then
             echo "crates=$all" >> "$GITHUB_OUTPUT"
           elif [ "${{ steps.filter.outputs.shared }}" = "true" ]; then
