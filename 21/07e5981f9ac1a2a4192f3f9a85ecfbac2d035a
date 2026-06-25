@@ -1,0 +1,56 @@
+.github/workflows/onmcu.yml
+  s_30435cdf8cfc84::t_3f6e0e7e08b25c 37-40
+  s_30435cdf8cfc84::t_09cf576ffa7f94 1-36,41-46,48-88
+  s_30435cdf8cfc84::t_8ed8168382cbf2 47
+README.md
+  s_30435cdf8cfc84::t_b5d8c89022fccf 3-4
+  s_30435cdf8cfc84::t_f10b1b02af5e44 66-69
+nucleo-wl55jc/stm32wl55.ld
+  s_30435cdf8cfc84::t_f64a4379ed60da 1-66
+nucleo-wb55rg/Makefile
+  s_30435cdf8cfc84::t_2eff4cd2758247 1-10
+nucleo-f401re/Makefile
+  s_30435cdf8cfc84::t_18b9cf559a49b3 1-10
+nucleo-wl55jc/Makefile
+  s_30435cdf8cfc84::t_e425bb686f7213 1-10
+nucleo-f401re/stm32f401.ld
+  s_30435cdf8cfc84::t_c6588b0599fa31 1-65
+nucleo-wl55jc/startup_stm32wl55.c
+  s_30435cdf8cfc84::t_563b3455ab6e6b 1-69
+nucleo-wb55rg/main.c
+  s_30435cdf8cfc84::t_b906cb6c079276 1-56
+nucleo-f401re/main.c
+  s_30435cdf8cfc84::t_c3ad1244834b7f 1-56
+nucleo-f439zi/main.c
+  s_30435cdf8cfc84::t_4be9064caf5220 1-56
+nucleo-wb55rg/stm32wb55.ld
+  s_30435cdf8cfc84::t_71c1bf3c61be9e 1-66
+nucleo-wb55rg/startup_stm32wb55.c
+  s_30435cdf8cfc84::t_527ceedc002ca8 1-75
+nucleo-f439zi/startup_stm32f439.c
+  s_30435cdf8cfc84::t_660d3bd3ffb00d 1-75
+nucleo-f401re/startup_stm32f401.c
+  s_30435cdf8cfc84::t_18a323a03ce4da 1-75
+nucleo-f439zi/Makefile
+  s_30435cdf8cfc84::t_b60e54c21826f2 1-10
+nucleo-wl55jc/main.c
+  s_30435cdf8cfc84::t_eda2be4ed2fd89 1-56
+nucleo-f439zi/stm32f439.ld
+  s_30435cdf8cfc84::t_bc3326df76be3e 1-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.1",
+  "base_commit_sha": "2107e5981f9ac1a2a4192f3f9a85ecfbac2d035a",
+  "prompts": {},
+  "sessions": {
+    "s_30435cdf8cfc84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a0a519d-bb2c-46da-8e27-ae0c464f127e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Joël Schulz-Andres <joel@systemscape.de>"
+    }
+  }
+}
