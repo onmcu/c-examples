@@ -2,10 +2,11 @@
 
 [![OnMCU](https://github.com/onmcu/c-examples/actions/workflows/onmcu.yml/badge.svg)](https://github.com/onmcu/c-examples/actions/workflows/onmcu.yml)
 
-Minimal bare-metal **C** examples for [OnMCU](https://onmcu.com). Each one counts
-upwards, streams the count over **RTT** on real hardware in the cloud, then
-signals success to the host via ARM **semihosting** so the run exits `0`. This
-mirrors the [`rust-examples`](../rust-examples) repository, in C.
+Minimal bare-metal **C** examples for [OnMCU](https://onmcu.com). Most count
+upwards and stream the count over **RTT** on real hardware in the cloud; one
+logs over a **serial** port instead. Each signals success to the host via ARM
+**semihosting** so the run exits `0`. This mirrors the
+[`rust-examples`](../rust-examples) repository, in C.
 
 ```sh
 cd nucleo-h743zi
@@ -44,9 +45,9 @@ nucleo-h743zi/           one example crate per board
   main.c                 the counter
 ```
 
-The two libraries under `lib/` are compiled into every example, so adding a new
-board only means adding a board directory with its `Makefile`, linker script,
-startup and `main.c`.
+Semihosting is compiled into every example, and RTT into all but the serial-only
+one (which sets `USE_RTT = 0`), so adding a new board only means adding a board
+directory with its `Makefile`, linker script, startup and `main.c`.
 
 ## How it works
 
@@ -57,13 +58,17 @@ startup and `main.c`.
 - **Semihosting** (`lib/semihosting`): `sys_exit(code)` issues `SYS_EXIT_EXTENDED`
   via `bkpt 0xAB`. The debugger services the trap and ends the session with that
   code (`0` = success, non-zero = failure).
+- **Serial** (`nucleo-f401re-serial`): logs over **USART2** (PA2/PA3, the ST-LINK
+  virtual COM port) at 115200 8N1 instead of RTT. It sets `USE_RTT = 0` and runs
+  with `--logging serial`, so OnMCU captures the board's serial output.
 
 ## Boards
 
-| Directory | Board | MCU | Core | Approach |
-|-----------|-------|-----|------|----------|
-| `nucleo-h743zi` | NUCLEO-H743ZI | STM32H743ZIT6 | Cortex-M7 | bare-metal |
-| `nucleo-f401re` | NUCLEO-F401RE | STM32F401RET6 | Cortex-M4F | bare-metal |
-| `nucleo-f439zi` | NUCLEO-F439ZI | STM32F439ZIT6 | Cortex-M4F | bare-metal |
-| `nucleo-wb55rg` | NUCLEO-WB55RG | STM32WB55RGV6 | Cortex-M4F | bare-metal |
-| `nucleo-wl55jc` | NUCLEO-WL55JC | STM32WL55JC | Cortex-M4 | bare-metal |
+| Directory | Board | MCU | Core | Logging |
+|-----------|-------|-----|------|---------|
+| `nucleo-h743zi` | NUCLEO-H743ZI | STM32H743ZIT6 | Cortex-M7 | RTT |
+| `nucleo-f401re` | NUCLEO-F401RE | STM32F401RET6 | Cortex-M4F | RTT |
+| `nucleo-f401re-serial` | NUCLEO-F401RE | STM32F401RET6 | Cortex-M4F | serial (USART2) |
+| `nucleo-f439zi` | NUCLEO-F439ZI | STM32F439ZIT6 | Cortex-M4F | RTT |
+| `nucleo-wb55rg` | NUCLEO-WB55RG | STM32WB55RGV6 | Cortex-M4F | RTT |
+| `nucleo-wl55jc` | NUCLEO-WL55JC | STM32WL55JC | Cortex-M4 | RTT |

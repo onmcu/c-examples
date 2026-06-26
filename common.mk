@@ -1,8 +1,9 @@
 # Shared build rules for the OnMCU C examples.
 #
 # A board Makefile sets NAME, BOARD, LDSCRIPT, MCU_FLAGS and SRCS, then includes
-# this file. The RTT and semihosting libraries are compiled in for every board,
-# so new examples only describe what is board specific.
+# this file. Semihosting is compiled in for every board; RTT is too unless the
+# board opts out with USE_RTT = 0 (e.g. a serial-only example), so new examples
+# only describe what is board specific.
 
 TOOLCHAIN ?= arm-none-eabi-
 CC      := $(TOOLCHAIN)gcc
@@ -13,12 +14,17 @@ SIZE    := $(TOOLCHAIN)size
 ROOT   := $(dir $(lastword $(MAKEFILE_LIST)))
 LIBDIR := $(ROOT)lib
 
-# Reusable libraries shared by every example.
-LIB_SRCS := \
-  $(LIBDIR)/rtt/rtt.c \
-  $(LIBDIR)/semihosting/semihosting.c
+# Reusable libraries shared by every example. RTT is included by default; a
+# serial-only example sets USE_RTT = 0 to leave it (and its RAM block) out.
+USE_RTT ?= 1
 
-INCLUDES += -I$(LIBDIR)/rtt -I$(LIBDIR)/semihosting
+LIB_SRCS := $(LIBDIR)/semihosting/semihosting.c
+INCLUDES += -I$(LIBDIR)/semihosting
+
+ifeq ($(USE_RTT),1)
+LIB_SRCS += $(LIBDIR)/rtt/rtt.c
+INCLUDES += -I$(LIBDIR)/rtt
+endif
 
 CFLAGS  += $(MCU_FLAGS) $(INCLUDES) -std=c11 -Os -g3 \
   -ffreestanding -fno-common -ffunction-sections -fdata-sections \
@@ -50,9 +56,10 @@ $(ELF): $(OBJS)
 $(BIN): $(ELF)
 	$(OBJCOPY) -O binary $< $@
 
-# Build, flash and run on real hardware via OnMCU; exits 0 on success.
+# Build, flash and run on real hardware via OnMCU; exits 0 on success. A board
+# may pass extra flags via ONMCU_FLAGS (e.g. --logging serial).
 run: $(ELF)
-	onmcu run --board $(BOARD) --file $(ELF)
+	onmcu run --board $(BOARD) $(ONMCU_FLAGS) --file $(ELF)
 
 flash: run
 
