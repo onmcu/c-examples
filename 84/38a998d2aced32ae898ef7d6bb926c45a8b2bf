@@ -1,0 +1,38 @@
+nucleo-f401re-serial/main.c
+  s_30435cdf8cfc84::t_cf942927fb7d19 1-95
+README.md
+  s_30435cdf8cfc84::t_dcd2c245525c8c 5-9
+  s_30435cdf8cfc84::t_07581f57d97750 67-74
+  s_30435cdf8cfc84::t_3d86c0104af7b2 61-63
+  s_30435cdf8cfc84::t_cbe054f04e08a3 48-50
+.github/workflows/onmcu.yml
+  s_30435cdf8cfc84::t_9f6c5afa0288a0 72-74,81,84,92
+  s_30435cdf8cfc84::t_d47d1e33a30bfb 38
+  s_30435cdf8cfc84::t_ef8f7e1897bbb5 48
+common.mk
+  s_30435cdf8cfc84::t_c5007ab7d2db9c 4-6
+  s_30435cdf8cfc84::t_5c32298e02fac0 17-19,21-27
+  s_30435cdf8cfc84::t_74d065b2ec5542 59-60,62
+nucleo-f401re-serial/Makefile
+  s_30435cdf8cfc84::t_b1b5dc1984e1a6 1-15
+nucleo-f401re-serial/stm32f401.ld
+  s_30435cdf8cfc84::t_de478ced044daf 1-65
+nucleo-f401re-serial/startup_stm32f401.c
+  s_30435cdf8cfc84::t_de478ced044daf 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "8438a998d2aced32ae898ef7d6bb926c45a8b2bf",
+  "prompts": {},
+  "sessions": {
+    "s_30435cdf8cfc84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a0a519d-bb2c-46da-8e27-ae0c464f127e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Joël Schulz-Andres <joel@systemscape.de>"
+    }
+  }
+}
