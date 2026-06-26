@@ -5,8 +5,8 @@
 Minimal bare-metal **C** examples for [OnMCU](https://onmcu.com). Most count
 upwards and stream the count over **RTT** on real hardware in the cloud; one
 logs over a **serial** port instead. Each signals success to the host via ARM
-**semihosting** so the run exits `0`. This mirrors the
-[`rust-examples`](../rust-examples) repository, in C.
+**semihosting** so the run exits `0`. The structure mirrors the
+[`rust-examples`][(../rust-examples](https://github.com/onmcu/rust-examples)) repository.
 
 ```sh
 cd nucleo-h743zi
