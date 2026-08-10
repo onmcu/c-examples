@@ -28,7 +28,7 @@ jobs:
     outputs:
       crates: ${{ steps.decide.outputs.crates }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -64,7 +64,7 @@ jobs:
       matrix:
         crate: ${{ fromJSON(needs.changes.outputs.crates) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Arm GNU toolchain
         uses: carlosperate/arm-none-eabi-gcc-action@v1
